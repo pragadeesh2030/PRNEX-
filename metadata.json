@@ -1,0 +1,6 @@
+{
+  "name": "PR NEX+",
+  "description": "Premium 1-on-1 digital crafting, software engineering, and viva coaching website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

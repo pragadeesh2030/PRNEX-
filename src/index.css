@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom variant for class-based dark mode in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Custom smooth scrolling and scrollbar styles for Clean Minimalism theme */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 80px; /* Perfect offset matching the Translucent Sticky Navbar */
+  background-color: #fbfbfd;
+  color: #1d1d1f;
+  transition: background-color 0.3s ease;
+}
+
+html.dark {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+body {
+  background-color: #fbfbfd;
+  color: #1d1d1f;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease;
+}
+
+body.dark {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+/* Scroll snap alignment for single page sections */
+section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d2d2d7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #86868b;
+}
+
+/* Premium Advanced Glassmorphism Utilities (Apple/Trionn Inspired) */
+.glass-premium {
+  backdrop-filter: blur(24px) saturate(210%);
+  -webkit-backdrop-filter: blur(24px) saturate(210%);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-premium {
+  background: rgba(18, 18, 24, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 113, 227, 0.08);
+}
+
+.dark .glass-card {
+  background: rgba(15, 15, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 3D Depth Shadows and Interactive Perspective Tilts (Trionn Inspired) */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.shadow-3d-premium {
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.1),
+    0 1px 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 20px 40px -15px rgba(0, 113, 227, 0.04);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .shadow-3d-premium {
+  box-shadow: 
+    0 15px 35px -12px rgba(0, 0, 0, 0.5),
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 25px 50px -20px rgba(59, 130, 246, 0.12);
+}
+
+.shadow-3d-premium:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-1deg);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.15),
+    0 1px 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 30px 60px -10px rgba(0, 113, 227, 0.08);
+}
+
+.dark .shadow-3d-premium:hover {
+  box-shadow: 
+    0 30px 60px -15px rgba(0, 0, 0, 0.7),
+    0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+    0 35px 70px -15px rgba(59, 130, 246, 0.2);
+}
+
+/* Interactive Floating keyframe animations for 3D elements */
+@keyframes float-premium {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float-premium {
+  animation: float-premium 6s ease-in-out infinite;
+}
+
+.animate-float-premium-delayed {
+  animation: float-premium 7s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Glassy Ambient Glow Lights */
+.ambient-glow-cyan {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+}
+.ambient-glow-blue {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+}
+
+/* Infinite Scrolling Marquee for Design + Motion effect */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroller {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.animate-marquee-scroller:hover {
+  animation-play-state: paused;
+}
+
+.text-outline-light {
+  -webkit-text-stroke: 1.5px rgba(29, 29, 31, 0.25);
+  color: transparent;
+}
+
+.text-outline-dark {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.15);
+  color: transparent;
+}
+
+/* Custom 3D Glassmorphism Button Glow effect on hover */
+.btn-glow-glass {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.btn-glow-glass:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 12px 24px rgba(255, 203, 43, 0.25), /* Soft Golden/Ruby glow */
+    0 1px 1px 0 rgba(255, 255, 255, 0.4) inset;
+  filter: brightness(1.1);
+}
+
+.dark .btn-glow-glass:hover {
+  box-shadow: 
+    0 14px 28px rgba(245, 158, 11, 0.35), /* Radiant Amber glow in dark mode */
+    0 1px 1px 0 rgba(255, 255, 255, 0.1) inset;
+}
+
+.btn-glow-glass:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+
+
